@@ -9,8 +9,38 @@ local function buffer_parent_dir()
   return parent and vim.fs.basename(parent) or nil -- just the last part
 end
 
+require("catppuccin").setup({
+  custom_highlights = function(colors)
+    return {
+      Normal = { bg = colors.mantle },
+      NormalNC = { bg = colors.mantle },
+      MsgArea = { bg = colors.mantle },
+      StatusLine = { bg = colors.base },
+      StatusLineNC = { bg = colors.base },
+      TabLineFill = { bg = colors.base },
+    }
+  end,
+  integrations = {
+    lualine = {
+      all = function(colors)
+        return {
+          normal = { c = { bg = colors.base } },
+          insert = { c = { bg = colors.base } },
+          terminal = { c = { bg = colors.base } },
+          command = { c = { bg = colors.base } },
+          visual = { c = { bg = colors.base } },
+          replace = { c = { bg = colors.base } },
+          inactive = { c = { bg = colors.base } },
+        }
+      end,
+    },
+  },
+})
+vim.cmd.colorscheme("catppuccin-mocha")
+
 require("lualine").setup({
   options = {
+    theme = "catppuccin-nvim",
     disabled_filetypes = {
       statusline = {
         "dapui_scopes",
@@ -34,7 +64,6 @@ require("lualine").setup({
     },
   },
 })
-vim.cmd.colorscheme("catppuccin-mocha")
 
 require("which-key").setup({
   preset = "helix",
