@@ -77,7 +77,7 @@ vim.pack.add({
     name = "catppuccin",
   },
   "https://github.com/nvim-lualine/lualine.nvim", -- nice looking status line at the bottom
-  "https://github.com/lmilojevicc/herdr-splits.nvim", -- integrate with Herdr splits
+
 
   --
   -- DEPENDENCIES

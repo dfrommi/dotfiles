@@ -71,23 +71,12 @@ function M.setup()
   -- no need to go via location list for arbitrary collection of symbols. Always pick one, never bulk-operate
   local my_picker = require("my.picker")
   keymap("n", "gO", my_picker.buffer_lsp_symbols, "LSP Symbols")
-end
 
---
--- WINDOW MANAGEMENT
---
-function M.herdr_splits_bindings()
-  local splits = require("herdr-splits")
-  -- CTRL+W S/V to create splits
-  keymap("n", "<C-n>", splits.move_cursor_left, "Go to Left")
-  keymap("n", "<C-e>", splits.move_cursor_down, "Go to Bottom")
-  keymap("n", "<C-i>", splits.move_cursor_up, "Go to Top")
-  keymap("n", "<C-o>", splits.move_cursor_right, "Go to Right")
-
-  keymap("n", "<A-n>", splits.resize_left, "Resize Left")
-  keymap("n", "<A-e>", splits.resize_down, "Resize Down")
-  keymap("n", "<A-i>", splits.resize_up, "Resize Up")
-  keymap("n", "<A-o>", splits.resize_right, "Resize Right")
+  -- Native Neovim window navigation. These do not cross into Herdr panes.
+  keymap("n", "<C-n>", "<C-w>h", "Go to left split")
+  keymap("n", "<C-e>", "<C-w>j", "Go to lower split")
+  keymap("n", "<C-i>", "<C-w>k", "Go to upper split")
+  keymap("n", "<C-o>", "<C-w>l", "Go to right split")
 end
 
 --
@@ -258,24 +247,11 @@ function M.mini_ai_mappings()
 end
 
 function M.mini_ai_textobjects()
-  local mini_ai = require("mini.ai")
   return {
-    -- rename to math custom layout better
-    ["r"] = { { "%b''", '%b""', "%b``" }, "^.().*().$" },
-    ["l"] = { { "%b()", "%b[]", "%b{}" }, "^.().*().$" },
-
     -- built-in text objects:
     --   f - function call
     --   t - tag
     --   a - argument
-    o = mini_ai.gen_spec.treesitter({ -- code block
-      a = { "@block.outer", "@conditional.outer", "@loop.outer" },
-      i = { "@block.inner", "@conditional.inner", "@loop.inner" },
-    }),
-    F = mini_ai.gen_spec.treesitter({ a = "@function.outer", i = "@function.inner" }), -- function (not working in Rust?)
-    c = mini_ai.gen_spec.treesitter({ a = "@class.outer", i = "@class.inner" }), -- class
-    s = mini_ai.gen_spec.treesitter({ a = "@statement.outer", i = "@statement.outer" }), -- statement
-    C = mini_ai.gen_spec.treesitter({ a = "@comment.outer", i = "@comment.inner" }), -- comment
     e = { -- Word with case (parts of camelCase, snake_case, etc.)
       { "%u[%l%d]+%f[^%l%d]", "%f[%S][%l%d]+%f[^%l%d]", "%f[%P][%l%d]+%f[^%l%d]", "^[%l%d]+%f[^%l%d]" },
       "^().*()$",
