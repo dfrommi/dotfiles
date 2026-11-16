@@ -208,6 +208,26 @@ function M.mini_surround_mappings()
   }
 end
 
+function M.mini_surround_custom_surroundings()
+  return {
+    o = {
+      input = { "Some%b()", "^Some%(().*()%)$" },
+      output = { left = "Some(", right = ")" },
+    },
+    O = {
+      input = { "Option%b<>", "^Option<().*()>$" },
+      output = { left = "Option<", right = ">" },
+    },
+    r = {
+      input = { "Ok%b()", "^Ok%(().*()%)$" },
+      output = { left = "Ok(", right = ")" },
+    },
+    R = {
+      input = { "anyhow::Result%b<>", "^anyhow::Result<().*()>$" },
+      output = { left = "anyhow::Result<", right = ">" },
+    },
+  }
+end
 function M.mini_files_bindings()
   local mini_files = require("mini.files")
 

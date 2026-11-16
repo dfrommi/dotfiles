@@ -82,6 +82,7 @@ require("mini.ai").setup({
 
 require("mini.surround").setup({
   mappings = keymap.mini_surround_mappings(),
+  custom_surroundings = keymap.mini_surround_custom_surroundings(),
 })
 
 require("mini.files").setup({
