@@ -17,7 +17,8 @@ function M.file_tree()
 end
 
 function M.files()
-  picker.files()
+  -- picker.files()
+  picker.smart()
 end
 
 function M.files_in_buffer_dir()
