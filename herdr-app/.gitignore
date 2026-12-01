@@ -19,6 +19,7 @@ mods/picker/
 mods/prompt/
 mods/spaces/
 mods/tabs/
+mods/tabs-edited/
 mods/terminals-bar/
 mods/terminals-pane/
 mods/toast/
@@ -28,7 +29,7 @@ mods/workspace-status/
 mods/worktree/
 layouts/main.json
 layouts/terminals.json
-layouts/win98.json
+layouts/win98.*
 themes/atom-one-dark.json
 themes/win98.json
 
@@ -36,6 +37,7 @@ themes/win98.json
 data/
 telemetry/
 update-notes-media/
+update-notes-cache.md
 installed.json
 update-notes.json
 seen.json
