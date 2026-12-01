@@ -39,7 +39,17 @@ op/
 
 lazygit/state.yml
 *.lock
-nvim/lazy-lock.json
-nvim/lazyvim.json
+nvim/nvim-pack-lock.json
+nvim/*.log
 
 tmux/plugins/
+
+!bin/
+
+revdiff/history
+revdiff/themes
+
+homebrew/trust.json
+
+colima/
+
