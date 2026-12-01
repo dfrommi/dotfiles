@@ -19,3 +19,5 @@ hs.application.watcher
 		end
 	end)
 	:start()
+
+require("keyboard").init()
