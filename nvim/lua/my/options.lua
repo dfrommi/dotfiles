@@ -10,6 +10,7 @@ vim.opt.clipboard = "" -- don't interfere with system clipboard
 -- General
 vim.opt.undofile = true
 vim.opt.swapfile = false
+vim.opt.autoread = true
 
 -- UI
 vim.opt.number = true
