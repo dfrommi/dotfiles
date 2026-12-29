@@ -27,7 +27,7 @@ vim.pack.add({
   "https://github.com/stevearc/conform.nvim", -- better formatting
   "https://github.com/mrcjkb/rustaceanvim", -- Rust LSP with additional features
   "https://github.com/saecki/crates.nvim", -- Rust crates management
-  "https://github.com/artur-shaik/jc.nvim", -- Java LSP with additional features
+  "https://github.com/JetBrains/intellij-lsp.nvim", -- Java/Kotlin LSP
 
   --
   -- COMPLETION

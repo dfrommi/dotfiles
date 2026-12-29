@@ -64,7 +64,7 @@ end
 --- LSP
 ---
 local function is_main_symbol(item, ctx)
-  if ctx.client.name == "jdtls" then
+  if ctx.client.name == "jdtls" or ctx.client.name == "intellij" then
     return item.path and item.path:find("/src/main/", 1, true) ~= nil
   end
 
