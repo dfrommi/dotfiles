@@ -66,6 +66,8 @@ vim.pack.add({
   --
   -- TOOLS
   --
+  "https://github.com/CoreyKaylor/diffbandit.nvim", -- side-by-side file and Git diffs
+  "https://github.com/smnatale/remark.nvim", -- annotations in files/diff
   "https://github.com/lewis6991/gitsigns.nvim", -- show git changes in the gutter
   "https://github.com/MeanderingProgrammer/render-markdown.nvim", -- render markdown
 
@@ -77,7 +79,6 @@ vim.pack.add({
     name = "catppuccin",
   },
   "https://github.com/nvim-lualine/lualine.nvim", -- nice looking status line at the bottom
-
 
   --
   -- DEPENDENCIES
@@ -98,6 +99,7 @@ require("my.lang.markdown")
 require("my.lang.java")
 
 require("my.dap")
+require("my.diff")
 require("sidekick").setup()
 require("my.keymap").sidekick_nes_bindings()
 

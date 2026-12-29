@@ -279,6 +279,12 @@ function M.mini_ai_textobjects()
   }
 end
 
+function M.diffbandit_bindings()
+  keymap("n", "<leader>gW", "<cmd>DiffBandit git<cr>", "Review Git changes")
+  keymap("n", "<leader>gF", "<cmd>DiffBandit current<cr>", "Review current file")
+  keymap("n", "<leader>gO", "<cmd>DiffBandit orig<cr>", "Compare buffer with disk")
+end
+
 function M.git_signs_bindings(map, gs)
   map("n", "<leader>gr", gs.reset_hunk, "Reset Hunk")
   map("v", "<leader>gr", function()
