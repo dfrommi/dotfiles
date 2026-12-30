@@ -4,7 +4,7 @@ rex.bind("cmd+shift+[", "session.previous")
 rex.bind("cmd+[", "client.tab.previous")
 rex.bind("cmd+]", "client.tab.next")
 
-rex.bind("ctrl+b>shift+w", "session.new")
+rex.bind("ctrl+b>shift+w", "new_session")
 rex.bind("ctrl+b>shift+r", "session.rename")
 rex.bind("ctrl+b>shift+q", "session.close")
 rex.bind("ctrl+b>w", "client.tab.new")
