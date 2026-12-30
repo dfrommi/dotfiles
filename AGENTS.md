@@ -14,23 +14,17 @@ Located at `./fish/krill/`
 ## Neovim
 
 Editor of choice. See `./nvim/` for config.
+Read `./nvim/AGENTS.md` before config modifications.
 
-## Herdr GUI
+## Rex Terminal multiplexer
 
-Herdr is the terminal multiplexer of choice, highly customizable.
-
-Split in two applications:
-
-- GUI: `./headr-app/`
-- Core: `./herdr-core/`
-
-Read `./headr-app/AGENTS.md` before working on it.
+Use the `rex` skill for  configuration and opertation of the Rex terminal multiplexer.
+See `./rex/` for config.
 
 ## Hammerspoon
 
-Tool for powerful automation of macOS.
-At its core, Hammerspoon is just a bridge between the operating system and a Lua scripting engine.
-What gives Hammerspoon its power is a set of extensions that expose specific pieces of system functionality, to the user.
+Tool for powerful automation of macOS in Lua.
+Use the `hc.ipc` module to communicate with the running application, for verification, exploration, and reload.
 
 Directories:
 
